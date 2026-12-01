@@ -30,6 +30,7 @@ test_that("obs decodes categoricals and adds coords", {
   obs <- read_h5ad_obs(make_h5ad(X))
   expect_equal(as.character(obs$ct), c("a", "b", "a", NA, "b", "a"))
   expect_equal(obs$y, 7:12)
+  expect_equal(unname(read_h5ad_obsm(make_h5ad(X), "spatial", columns = 2)[, 1]), 7:12)
 })
 
 test_that("legacy __categories columns decode", {

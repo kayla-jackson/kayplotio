@@ -5,14 +5,16 @@
 \alias{read_h5ad_varm}
 \title{Read one obsm / varm matrix}
 \usage{
-read_h5ad_obsm(file, key)
+read_h5ad_obsm(file, key, columns = NULL)
 
-read_h5ad_varm(file, key)
+read_h5ad_varm(file, key, columns = NULL)
 }
 \arguments{
 \item{file}{Path to \code{.h5ad}.}
 
 \item{key}{Matrix name, e.g. \code{"X_pca"}.}
+
+\item{columns}{Column indices to read; \code{NULL} for all.}
 }
 \description{
 Read one obsm / varm matrix

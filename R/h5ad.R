@@ -40,15 +40,16 @@ read_h5ad_var <- function(file, columns = NULL) {
 #'
 #' @param file Path to `.h5ad`.
 #' @param key Matrix name, e.g. `"X_pca"`.
+#' @param columns Column indices to read; `NULL` for all.
 #' @export
-read_h5ad_obsm <- function(file, key) {
-  read_h5ad_m(file, "obsm", key, h5ad_names(file, "obs"))
+read_h5ad_obsm <- function(file, key, columns = NULL) {
+  read_h5ad_m(file, "obsm", key, h5ad_names(file, "obs"), columns)
 }
 
 #' @rdname read_h5ad_obsm
 #' @export
-read_h5ad_varm <- function(file, key) {
-  read_h5ad_m(file, "varm", key, h5ad_names(file, "var"))
+read_h5ad_varm <- function(file, key, columns = NULL) {
+  read_h5ad_m(file, "varm", key, h5ad_names(file, "var"), columns)
 }
 
 #' Read the full count matrix (genes x obs, sparse)
@@ -153,8 +154,9 @@ h5ad_names <- function(file, group) {
   as.character(h5v(file, paste0("/", group), idx))
 }
 
-read_h5ad_m <- function(file, group, key, names) {
-  m <- rhdf5::h5read(file, paste0("/", group, "/", key))
+read_h5ad_m <- function(file, group, key, names, columns = NULL) {
+  index <- if (!is.null(columns)) list(columns, NULL)
+  m <- rhdf5::h5read(file, paste0("/", group, "/", key), index = index)
   m <- if (is.null(dim(m)) || length(dim(m)) == 1) matrix(as.vector(m)) else t(m)
   rownames(m) <- names
   m
