@@ -1,0 +1,30 @@
+Package: kayplotio
+Title: Partial Readers for '.h5ad' Files
+Version: 0.1.0
+Authors@R: 
+    person("Kayla", "Jackson", , "kayla-jackson@users.noreply.github.com", role = c("aut", "cre"))
+Description: Read only the parts of an '.h5ad' file you need (obs columns,
+    embeddings, selected genes) as plain R objects, for legacy and current
+    'anndata' encodings.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+biocViews:
+Depends: 
+    R (>= 4.1)
+Imports: 
+    Matrix,
+    methods,
+    rhdf5,
+    rlang
+Suggests: 
+    anndataR,
+    jsonlite,
+    scuttle,
+    SpatialExperiment,
+    SpatialFeatureExperiment,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+URL: https://github.com/kayla-jackson/kayplotio
